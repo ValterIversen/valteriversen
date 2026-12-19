@@ -1,6 +1,6 @@
 export default function Logo() {
     return(
-        <svg width="240" height="55.90137967548631" viewBox="0 0 369.969696969697 53.03029871468628" className="css-1j8o68f">
+        <svg width="237" height="34" viewBox="0 0 369.969696969697 53.03029871468628" aria-hidden="true">
             <defs id="SvgjsDefs5601">
                 <linearGradient id="SvgjsLinearGradient5606">
                     <stop id="SvgjsStop5607" stopColor="#00ddff" offset="0"></stop>

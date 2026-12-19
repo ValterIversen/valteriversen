@@ -1,8 +1,11 @@
-
+import {Figtree, Gabarito} from 'next/font/google';
 import {NextIntlClientProvider} from 'next-intl';
 import {getMessages} from 'next-intl/server';
 import {ReactNode} from 'react';
 import Navigation from '@/components/Navigation';
+
+const gabarito = Gabarito({subsets: ['latin'], variable: '--font-gabarito'});
+const figtree = Figtree({subsets: ['latin'], variable: '--font-figtree'});
 
 type Props = {
   children: ReactNode;
@@ -15,8 +18,11 @@ export default async function BaseLayout({children, locale}: Props) {
   const messages = await getMessages();
 
   return (
-    <html lang={locale}>
+    <html className={`${gabarito.variable} ${figtree.variable}`} lang={locale}>
       <body>
+        <noscript>
+          <style>{'.maquina, .trilho, .viajante { display: none; }'}</style>
+        </noscript>
         <NextIntlClientProvider messages={messages}>
           <Navigation />
           {children}

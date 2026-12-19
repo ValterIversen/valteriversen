@@ -1,0 +1,25 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(grep -v -E '\\\\.\\(png|jpg|jpeg|svg|ico|webp|woff2?\\)$')",
+      "Bash(lsof -nP -iTCP -sTCP:LISTEN)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\\\\n\" http://localhost:3001/pt)",
+      "Bash(curl -s http://localhost:3001/pt)",
+      "Bash(python3 -I /private/tmp/claude-501/s/360272595413/scratchpad/edit.py)",
+      "Bash(npx prettier *)",
+      "Bash(npx tsc *)",
+      "Bash(npx eslint *)",
+      "mcp__playwright__browser_navigate",
+      "mcp__playwright__browser_take_screenshot",
+      "Bash(python3 -I /private/tmp/claude-501/s/360272595413/scratchpad/edit2.py)",
+      "mcp__playwright__browser_evaluate",
+      "mcp__playwright__browser_console_messages",
+      "Bash(sed -i '' 's/\"antesTempo\": \"Quase 4 anos\"/\"antesTempo\": \"4 anos\"/' messages/pt.json)",
+      "Bash(sed -i '' 's/\"antesTempo\": \"Almost 4 years\"/\"antesTempo\": \"4 years\"/' messages/en.json)",
+      "mcp__playwright__browser_close",
+      "Bash(curl -s http://localhost:3001/en)",
+      "Bash(sleep 1; rm -rf .playwright-mcp; curl -s http://localhost:3001/en | grep -ciE \"ijobs\"; curl -s http://localhost:3001/en | grep -o 'A published library[^<]*' | head -1; ls ~/.Trash/ijobs.webp; git status --short public)",
+      "Read(//Users/valtersouza/.Trash/**)"
+    ]
+  }
+}

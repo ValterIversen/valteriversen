@@ -3,12 +3,14 @@ import {getTranslations, setRequestLocale} from 'next-intl/server';
 import {ReactNode} from 'react';
 import BaseLayout from '@/components/BaseLayout';
 import {routing} from '@/i18n/routing';
-import '../styles.css'; 
+import '../styles.css';
 
 type Props = {
   children: ReactNode;
   params: {locale: string};
 };
+
+export const viewport = {themeColor: '#ffffff'};
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({locale}));
@@ -20,7 +22,8 @@ export async function generateMetadata({
   const t = await getTranslations({locale, namespace: 'LocaleLayout'});
 
   return {
-    title: t('title')
+    title: t('title'),
+    description: t('description')
   };
 }
 

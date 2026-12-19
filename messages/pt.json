@@ -1,74 +1,142 @@
 {
-    "portfolio": "Portfolio",
-    "quemsoueu": "Quem sou eu",
-    "Hero":
-    {
-        "profissao": "Analista de qualidade",
-        "intro1": "Olá, meu nome é ",
-        "intro2": " Valter",
-        "vamosconversar": "Vamos conversar?",
-        "meconheca": "Me conheça melhor",
-        "casossucesso": "Veja alguns projetos pessoais",
-        "sobre1": "Sou Analista de Qualidade com 5 anos de experiência no mercado, especializado em testes ágeis, com forte atuação em automação de testes utilizando Robot Framework e Selenium. ",
-        "sobre2": "Construí minha base técnica ao longo de quase 4 anos em uma das maiores software houses da América Latina, atuando em projetos de grande porte, ambientes complexos e times multidisciplinares. Atualmente, há 1 ano em uma startup, exerço um papel estratégico na consolidação da área de qualidade.",
-        "sobre3": "Atualmente sou responsável por estruturar o setor de QA do zero, atuando como referência técnica, liderando e orientando o time, definindo processos, padrões de testes e estratégias de automação, além de criar e acompanhar métricas que asseguram a qualidade contínua dos produtos e suportam decisões do time de desenvolvimento e produto."
-    },
-    "k6":
-    {
-        "title": "Teste de carga com K6 e Grafana",
-        "subtitle": "Projeto de testes de carga, estresse e ruptura usando K6 e dashboard com Grafana",
-        "visit": "Acesse o projeto"
-    },
-    "testlink":
-    {
-        "title": "Testlink com um click",
-        "subtitle": "Ambiente completo do testlink de forma rápida e fácil com docker.",
-        "visit": "Acesse o projeto"
-    },
-    "automationlibrary":
-    {
-        "title": "Biblioteca própria de automação para android",
-        "subtitle": "Biblioteca Python para automação de UI em Android usando uiautomator2, compatível com o Robot Framework.",
-        "visit": "Acesse a biblioteca"
-    },
-    "testautomation":
-    {
-        "title": "Automação de testes",
-        "subtitle": "Projeto de testes automatizados com exemplos para aplicações Web, Mobile e API.",
-        "visit": "Acesse o projeto"
-    },
-    "juliaxavier":
-    {
-        "title": "Julia Xávier",
-        "subtitle": "Um site dedicado à divulgação dos serviços de psicologia",
-        "visit": "Acesse o site"
-    },
-    "signatureclassification":
-    {
-        "title": "Rede neural artificial sem bibliotecas, em C++",
-        "subtitle": "Classificação de assinaturas com inteligência artificial em C++, feito do zero sem bibliotecas de machine learning. Processamento e cálculos realizados manualmente com bibliotecas padrão.",
-        "visit": "Acesse o projeto"
-    },
-    "ijobs":
-    {
-        "title": "IJobs",
-        "subtitle": "Um site para divulgação de uma gestora de conteúdo digital e barista",
-        "visit": "Acesse o site"
-    },
-  
-    "Error": {
-      "description": "<p>Ops, encontramos um erro.</p><p>Você pode tentar <retry>atualizar a página</retry> que está visitando.</p>",
-      "title": "Algo deu errado!"
-    },
-    "IndexPage": {
-      "description": "Um site de apresentação de um Analista de Qualidade",
-      "title": "Analista de Qualidade - Valter Iversen"
-    },
-    "LocaleLayout": {
-      "title": "Analista de Qualidade - Valter Iversen"
-    },
-    "LocaleSwitcher": {
-      "label": "Trocar idioma",
-      "locale": "{locale, select, pt {Português} en {English} other {Unknown}}"
-    }
+  "Navigation": {
+    "pular": "Pular para o conteúdo",
+    "menu": "Menu",
+    "projetos": "Projetos",
+    "experiencia": "Experiência",
+    "contato": "Contato",
+    "principal": "Principal"
+  },
+  "Hero": {
+    "quem": "Valter Iversen, analista de qualidade",
+    "titulo": "Do código ao cliente, sem cair no caminho.",
+    "texto": "Há 6 anos encontro os erros antes do seu cliente. Uso inteligência artificial para planejar e automatizar testes e cobrir mais em menos tempo. Hoje estruturo do zero a qualidade de uma startup internacional com milhões de acessos por dia.",
+    "ferramentas": "Robot Framework, Selenium, Playwright, JavaScript, K6, JMeter, TestLink e Docker.",
+    "whatsapp": "Conversar no WhatsApp",
+    "projetos": "Ver projetos"
+  },
+  "MarbleRun": {
+    "descricao": "Pista de bolinhas em 3D. As bolinhas saem do código e descem até o cliente. Sem testes, faltam peças e elas caem.",
+    "chave": "Como soltar as bolinhas",
+    "codigo": "Código",
+    "cliente": "Cliente",
+    "sem": "Sem testes",
+    "com": "Com testes",
+    "vao": "A bolinha caiu",
+    "vaoTexto": "Falta uma peça na pista.",
+    "conta": "{c} de {n}",
+    "chegando": "chegaram ao cliente",
+    "todas": "chegaram ao cliente. Nenhuma caiu.",
+    "algumas": "chegaram. As outras caíram onde falta uma peça.",
+    "uma": "chegou. As outras caíram onde falta uma peça.",
+    "nenhuma": "chegaram. Todas caíram onde falta uma peça."
+  },
+  "Projects": {
+    "titulo": "Projetos pessoais",
+    "intro": "Uma biblioteca publicada, estudos com o código aberto e um site que está no ar."
+  },
+  "AndroidLibrary": {
+    "titulo": "Uma biblioteca para testar aplicativos Android",
+    "texto": "Escrevi em Python, sobre o uiautomator2, para funcionar com o Robot Framework. Cada ação no celular vira uma frase que qualquer pessoa do time consegue ler.",
+    "resultado": "Está publicada no PyPI e instala com um comando:",
+    "copiar": "Copiar",
+    "copiado": "Copiado",
+    "selecionado": "Copie",
+    "link": "Ver no PyPI",
+    "demo": "Clique em uma frase e veja o celular obedecer:"
+  },
+  "TestAutomation": {
+    "titulo": "Testes de Web, celular e API com a mesma organização",
+    "texto": "Três projetos pequenos em Robot Framework. Os casos de teste ficam curtos e as ações de cada tela ficam separadas.",
+    "web": "Web",
+    "webTexto": "Preenche um cadastro com dados inventados na hora.",
+    "celular": "Celular",
+    "celularTexto": "Abre a calculadora, soma 6 e 15 e confere se deu 21.",
+    "api": "API",
+    "apiTexto": "Busca um cliente pelo nome e confere a resposta.",
+    "link": "Ver o código no GitHub"
+  },
+  "LoadTest": {
+    "descricao": "Funil com bolinhas. Quanto mais gente ao mesmo tempo, maior a fila, até transbordar.",
+    "regua": "Pessoas ao mesmo tempo",
+    "carga": "Carga: todo mundo passa.",
+    "estresse": "Estresse: a fila cresce.",
+    "ruptura": "Ruptura: o sistema não aguentou.",
+    "titulo": "Quanto o sistema aguenta antes de parar",
+    "texto": "Ambiente para testes de carga, estresse e ruptura com K6, com os resultados em um painel do Grafana. Montado a partir do projeto aberto docker-k6-grafana-influxdb. O funil acima é só uma ilustração.",
+    "link": "Ver o projeto no GitHub"
+  },
+  "Signature": {
+    "descricao": "Espaço para assinar com o dedo ou com o mouse",
+    "dica": "Assine aqui",
+    "tempo": "Tempo total",
+    "saidas": "Dedo levantado",
+    "largura": "Largura",
+    "altura": "Altura",
+    "densidade": "Densidade do traço",
+    "exemplo": "Ver um exemplo",
+    "limpar": "Limpar",
+    "titulo": "Uma rede neural que reconhece assinaturas",
+    "texto": "Foi meu projeto de conclusão de curso. Um aplicativo Android colhe a assinatura feita com o dedo e uma rede neural em C++ responde se ela é de alguém cadastrado.",
+    "texto2": "Escrevi a rede do zero, sem biblioteca de inteligência artificial: todos os cálculos usam só o que já vem na linguagem.",
+    "nota": "A rede compara medidas como estas, não a imagem. O que você assina aqui não é salvo nem enviado.",
+    "link": "Ver o código no GitHub"
+  },
+  "Websites": {
+    "juliaTitulo": "Site da psicóloga Júlia Xavier",
+    "juliaTexto": "Apresenta o atendimento e leva ao agendamento da consulta. Está no ar.",
+    "juliaImagem": "Abertura do site de Júlia Xavier, com o desenho de um rosto em linha contínua"
+  },
+  "TestLink": {
+    "titulo": "TestLink pronto com Docker",
+    "texto": "O ambiente completo do TestLink, ferramenta aberta para organizar casos de teste, no ar de forma rápida e fácil.",
+    "link": "Ver no GitHub"
+  },
+  "Experience": {
+    "foto": "Espaço para a foto do Valter",
+    "titulo": "Seis anos cuidando da qualidade",
+    "antesTempo": "4 anos",
+    "antesTitulo": "Em uma das maiores software houses da América Latina",
+    "antesTexto": "Construí minha base técnica em projetos de grande porte, com ambientes complexos e times de várias áreas.",
+    "startupTempo": "1 ano",
+    "startupTitulo": "Criei a área de qualidade de uma startup",
+    "startupTexto": "Comecei do zero e fui a referência técnica.",
+    "startupItem1": "Liderei e orientei o time.",
+    "startupItem2": "Defini os processos, os padrões e a estratégia de automação.",
+    "startupItem3": "Criei e acompanhei métricas que ajudaram desenvolvimento e produto a decidir.",
+    "hojeTempo": "Quase 1 ano, até hoje",
+    "hojeTitulo": "Criando a área de qualidade de uma startup internacional",
+    "hojeTexto": "Estruturo do zero os testes de um produto com milhões de acessos por dia, em que qualquer falha atinge muita gente.",
+    "hojeItem1": "Defino os processos, os padrões e a estratégia de automação.",
+    "hojeItem2": "Crio e acompanho métricas que ajudam desenvolvimento e produto a decidir.",
+    "ferramentas": "O que eu testo e com o quê",
+    "sites": "Sites e sistemas",
+    "android": "Aplicativos Android",
+    "apis": "APIs",
+    "carga": "Carga, estresse e ruptura",
+    "gestao": "Organização dos testes",
+    "ia": "Testes automatizados e planejamento com inteligência artificial",
+    "iaNome": "Uso a IA para planejar, automatizar e executar testes para mim"
+  },
+  "Contact": {
+    "titulo": "Chegou. Vamos conversar?",
+    "texto": "Se você precisa de alguém para cuidar da qualidade do seu produto, ou de um site no ar, me chame.",
+    "whatsapp": "Conversar no WhatsApp"
+  },
+  "Error": {
+    "description": "<p>Ops, encontramos um erro.</p><p>Você pode tentar <retry>atualizar a página</retry> que está visitando.</p>",
+    "title": "Algo deu errado!"
+  },
+  "IndexPage": {
+    "description": "Um site de apresentação de um Analista de Qualidade",
+    "title": "Analista de Qualidade - Valter Iversen"
+  },
+  "LocaleLayout": {
+    "title": "Valter Iversen, analista de qualidade",
+    "description": "Valter Iversen encontra os erros antes do seu cliente. São 6 anos em qualidade de software, com testes automatizados e planejamento com inteligência artificial, Robot Framework, Selenium, Playwright, JavaScript, K6, JMeter, TestLink e Docker."
+  },
+  "LocaleSwitcher": {
+    "label": "Trocar idioma",
+    "locale": "{locale, select, pt {Português} en {English} other {Unknown}}"
+  }
 }

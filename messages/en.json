@@ -1,60 +1,128 @@
 {
-  "portfolio": "Portfolio",
-  "quemsoueu": "Who am I",
-  "Hero": 
-  {
-      "profissao": "Quality assurance",
-      "intro1": "Hi, my name is  ",
-      "intro2": " Valter",
-      "vamosconversar": "Let's talk?",
-      "meconheca": "Get to know me better",
-      "casossucesso": "Take a look at some personal projects",
-      "sobre1": "I am a Quality Assurance Analyst with 5 years of experience, specializing in Agile testing and test automation, with strong expertise in Robot Framework and Selenium.",
-      "sobre2": "I built my technical foundation over nearly 4 years at one of the largest software houses in Latin America, working on large-scale projects, complex environments, and multidisciplinary teams. Currently, for the past 1 year at a startup, I play a strategic role in strengthening and maturing the quality area.",
-      "sobre3": "I am currently responsible for building the QA function from the ground up, acting as a technical reference, leading and mentoring the team, defining processes, testing standards, and automation strategies, as well as creating and tracking metrics that ensure continuous product quality and support development and product decision-making."
+  "Navigation": {
+    "pular": "Skip to content",
+    "menu": "Menu",
+    "projetos": "Projects",
+    "experiencia": "Experience",
+    "contato": "Contact",
+    "principal": "Main"
   },
-  "k6": {
-    "title": "Load testing with K6 and Grafana",
-    "subtitle": "Load, stress, and rupture testing project using K6 with Grafana dashboard",
-    "visit": "Visit the project"
+  "Hero": {
+    "quem": "Valter Iversen, quality assurance analyst",
+    "titulo": "From code to customer, without falling on the way.",
+    "texto": "For 6 years I have been finding bugs before your customers do. I use artificial intelligence to plan and automate tests and cover more in less time. Today I am building quality from scratch at an international startup with millions of visits a day.",
+    "ferramentas": "Robot Framework, Selenium, Playwright, JavaScript, K6, JMeter, TestLink and Docker.",
+    "whatsapp": "Chat on WhatsApp",
+    "projetos": "See projects"
   },
-  "testlink": {
-      "title": "TestLink ready to go",
-      "subtitle": "Complete TestLink environment quickly and easily using Docker.",
-      "visit": "Visit the project"
+  "MarbleRun": {
+    "descricao": "3D marble run. The marbles leave the code and roll down to the customer. Without tests, pieces are missing and they fall.",
+    "chave": "How to release the marbles",
+    "codigo": "Code",
+    "cliente": "Customer",
+    "sem": "Without tests",
+    "com": "With tests",
+    "vao": "The marble fell",
+    "vaoTexto": "The track is missing a piece.",
+    "conta": "{c} of {n}",
+    "chegando": "reached the customer",
+    "todas": "reached the customer. None fell.",
+    "algumas": "arrived. The others fell where a piece is missing.",
+    "uma": "arrived. The others fell where a piece is missing.",
+    "nenhuma": "arrived. They all fell where a piece is missing."
   },
-  "automationlibrary":
-  {
-      "title": "Custom Android automation library",
-      "subtitle": "Python library for Android UI automation using uiautomator2, compatible with Robot Framework.",
-      "visit": "Visit the library"
+  "Projects": {
+    "titulo": "Personal projects",
+    "intro": "A published library, open source studies and a website that is live."
   },
-  "testautomation":
-  {
-      "title": "Test automation",
-      "subtitle": "Automated testing project with examples for Web, Mobile and API applications.",
-      "visit": "Open project"
+  "AndroidLibrary": {
+    "titulo": "A library for testing Android apps",
+    "texto": "I wrote it in Python, on top of uiautomator2, to work with Robot Framework. Each action on the phone becomes a sentence anyone on the team can read.",
+    "resultado": "It is published on PyPI and installs with one command:",
+    "copiar": "Copy",
+    "copiado": "Copied",
+    "selecionado": "Copy it",
+    "link": "See it on PyPI",
+    "demo": "Click a sentence and watch the phone obey:"
   },
-  "juliaxavier":
-  {
-      "title": "Julia Xávier",
-      "subtitle": "A website dedicated to promoting psychology services",
-      "visit": "Go to website"
+  "TestAutomation": {
+    "titulo": "Web, mobile and API tests with the same structure",
+    "texto": "Three small Robot Framework projects. Test cases stay short and the actions of each screen live apart.",
+    "web": "Web",
+    "webTexto": "Fills in a sign-up form with data made up on the spot.",
+    "celular": "Mobile",
+    "celularTexto": "Opens the calculator, adds 6 and 15 and checks for 21.",
+    "api": "API",
+    "apiTexto": "Searches for a customer by name and checks the response.",
+    "link": "See the code on GitHub"
   },
-  "signatureclassification":
-  {
-      "title": "Artificial neural network from scratch in C++",
-      "subtitle": "Signature classification AI in C++, built from scratch without machine learning libraries. Data processing and calculations done manually using standard libraries.",
-      "visit": "Open project"
+  "LoadTest": {
+    "descricao": "Funnel with marbles. The more people at the same time, the longer the queue, until it overflows.",
+    "regua": "People at the same time",
+    "carga": "Load: everyone gets through.",
+    "estresse": "Stress: the queue grows.",
+    "ruptura": "Breakpoint: the system could not take it.",
+    "titulo": "How much the system takes before it stops",
+    "texto": "An environment for load, stress and breakpoint tests with K6, with results on a Grafana dashboard. Built on the open source project docker-k6-grafana-influxdb. The funnel above is only an illustration.",
+    "link": "See the project on GitHub"
   },
-  "ijobs":
-  {
-      "title": "IJobs",
-      "subtitle": "A website to promote a digital content manager and barista",
-      "visit": "Go to website"
+  "Signature": {
+    "descricao": "Space to sign with your finger or mouse",
+    "dica": "Sign here",
+    "tempo": "Total time",
+    "saidas": "Finger lifts",
+    "largura": "Width",
+    "altura": "Height",
+    "densidade": "Stroke density",
+    "exemplo": "See an example",
+    "limpar": "Clear",
+    "titulo": "A neural network that recognizes signatures",
+    "texto": "It was my graduation project. An Android app collects the signature made with a finger and a neural network in C++ answers whether it belongs to a registered person.",
+    "texto2": "I wrote the network from scratch, with no artificial intelligence library: every calculation uses only what comes with the language.",
+    "nota": "The network compares measurements like these, not the picture. What you sign here is not saved or sent.",
+    "link": "See the code on GitHub"
   },
-
-  
+  "Websites": {
+    "juliaTitulo": "Website for psychologist Júlia Xavier",
+    "juliaTexto": "Presents her practice and leads to booking a session. It is live.",
+    "juliaImagem": "Home of Júlia Xavier’s website, with a face drawn in a continuous line"
+  },
+  "TestLink": {
+    "titulo": "TestLink ready with Docker",
+    "texto": "The complete environment for TestLink, an open source tool for organizing test cases, set up quickly.",
+    "link": "See it on GitHub"
+  },
+  "Experience": {
+    "foto": "Space for Valter’s photo",
+    "titulo": "Six years looking after quality",
+    "antesTempo": "4 years",
+    "antesTitulo": "At one of the largest software houses in Latin America",
+    "antesTexto": "I built my technical foundation on large projects, with complex environments and multidisciplinary teams.",
+    "startupTempo": "1 year",
+    "startupTitulo": "I created the quality area of a startup",
+    "startupTexto": "I started from scratch and was the technical reference.",
+    "startupItem1": "I led and mentored the team.",
+    "startupItem2": "I defined the processes, the standards and the automation strategy.",
+    "startupItem3": "I created and tracked metrics that helped development and product decide.",
+    "hojeTempo": "Almost 1 year, to date",
+    "hojeTitulo": "Creating the quality area of an international startup",
+    "hojeTexto": "I am building, from scratch, the testing of a product with millions of visits a day, where any failure reaches a lot of people.",
+    "hojeItem1": "I define the processes, the standards and the automation strategy.",
+    "hojeItem2": "I create and track metrics that help development and product decide.",
+    "ferramentas": "What I test and with what",
+    "sites": "Websites and systems",
+    "android": "Android apps",
+    "apis": "APIs",
+    "carga": "Load, stress and breakpoint",
+    "gestao": "Test management",
+    "ia": "Automated tests and planning with artificial intelligence",
+    "iaNome": "I use AI to plan, automate and run tests for me"
+  },
+  "Contact": {
+    "titulo": "It arrived. Let’s talk?",
+    "texto": "If you need someone to look after the quality of your product, or a website up and running, get in touch.",
+    "whatsapp": "Chat on WhatsApp"
+  },
   "Error": {
     "description": "<p>We've unfortunately encountered an error.</p><p>You can try to <retry>reload the page</retry> you were visiting.</p>",
     "title": "Something went wrong!"
@@ -64,7 +132,8 @@
     "title": "Quality Assurance - Valter Iversen"
   },
   "LocaleLayout": {
-    "title": "Quality Assurance - Valter Iversen"
+    "title": "Valter Iversen, quality assurance analyst",
+    "description": "Valter Iversen finds bugs before your customers do. Six years in software quality, with automated tests and planning with artificial intelligence, Robot Framework, Selenium, Playwright, JavaScript, K6, JMeter, TestLink and Docker."
   },
   "LocaleSwitcher": {
     "label": "Change language",
