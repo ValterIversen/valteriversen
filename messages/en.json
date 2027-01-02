@@ -78,7 +78,7 @@
     "limpar": "Clear",
     "titulo": "A neural network that recognizes signatures",
     "texto": "It was my graduation project. An Android app collects the signature made with a finger and a neural network in C++ answers whether it belongs to a registered person.",
-    "texto2": "I wrote the network from scratch, with no artificial intelligence library: every calculation uses only what comes with the language.",
+    "texto2": "I wrote the network from scratch, layer by layer, neuron by neuron, with every calculation done by hand, from feedforward to backpropagation.",
     "nota": "The network compares measurements like these, not the picture. What you sign here is not saved or sent.",
     "link": "See the code on GitHub"
   },

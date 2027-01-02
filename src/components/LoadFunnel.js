@@ -3,6 +3,9 @@
 import {useTranslations} from 'next-intl';
 import {useEffect, useRef, useState} from 'react';
 
+const TRACO = 8;
+const GRAVIDADE = 900;
+
 /* Funil ilustrativo: quanto mais gente ao mesmo tempo, maior a fila, até transbordar. */
 export default function LoadFunnel() {
   const t = useTranslations('LoadTest');
@@ -42,8 +45,54 @@ export default function LoadFunnel() {
         topo = fH * 0.2,
         baixo = fH * 0.7,
         boca = Math.min(fW * 0.42, 200),
-        gola = r * 1.5;
-      return {r, cx, topo, baixo, boca, gola};
+        gola = r * 1.5,
+        /* eixo da parede: abertura em cima, embaixo e inclinação */
+        cima = boca + 6,
+        fundo = gola + 5,
+        fim = baixo + fH * 0.1,
+        lado = Math.hypot(cima - fundo, baixo - topo),
+        nx = (baixo - topo) / lado,
+        ny = (cima - fundo) / lado,
+        /* distância mínima do centro da bola ao eixo da parede */
+        folga = r + TRACO / 2;
+      return {r, cx, topo, baixo, boca, cima, fundo, fim, nx, ny, folga};
+    }
+    /* mantém a bola do lado de dentro das paredes e a faz quicar de leve e rolar */
+    function parede(b, f) {
+      if (b.y > f.fim) return;
+      const s = b.x < f.cx ? -1 : 1,
+        reto = f.fundo - f.folga;
+      let dx = (b.x - f.cx) * s;
+      if (dx <= reto) return;
+      if (b.y < f.baixo) {
+        const entra =
+          f.folga - ((f.fundo - dx) * f.nx + (f.baixo - b.y) * f.ny);
+        if (entra <= 0) return;
+        dx -= entra * f.nx;
+        b.y -= entra * f.ny;
+        const bate = b.vx * s * f.nx + b.vy * f.ny;
+        if (bate > 0) {
+          b.vx -= 1.25 * bate * f.nx * s;
+          b.vy -= 1.25 * bate * f.ny;
+        }
+        b.g = (-s * Math.hypot(b.vx, b.vy)) / f.r;
+      } else {
+        dx = reto;
+        b.vx = 0;
+      }
+      b.x = f.cx + s * dx;
+    }
+    /* joga a bola por cima da borda, com impulso suficiente para não tocar na parede */
+    function transbordar(b, f) {
+      const s = b.x < f.cx ? -1 : 1,
+        borda = f.topo - f.folga,
+        pico = Math.min(b.y, borda) - 30 - Math.random() * 25,
+        sobe = Math.sqrt(2 * GRAVIDADE * (b.y - pico)),
+        tempo = sobe / GRAVIDADE + Math.sqrt((2 * (borda - pico)) / GRAVIDADE),
+        falta = f.cima + f.folga - (b.x - f.cx) * s;
+      b.e = 'fora';
+      b.vy = -sobe;
+      b.vx = (s * (falta + Math.random() * 30)) / tempo;
     }
     function lugares(f) {
       /* posições da fila dentro do funil, de baixo para cima */
@@ -52,7 +101,7 @@ export default function LoadFunnel() {
         linha = 0;
       while (y > f.topo + f.r * 0.4) {
         const k = (f.baixo - y) / (f.baixo - f.topo),
-          meia = f.gola + (f.boca - f.gola) * k - f.r * 1.3,
+          meia = f.fundo + (f.cima - f.fundo) * k - f.folga / f.nx,
           n = Math.max(1, Math.floor((meia * 2) / (f.r * 2.08)) + 1);
         for (let i = 0; i < n; i++) {
           l.push([f.cx + (i - (n - 1) / 2) * f.r * 2.08, y]);
@@ -93,14 +142,14 @@ export default function LoadFunnel() {
       g.addColorStop(0.5, '#5b6cf5');
       g.addColorStop(1, '#ff0ac8');
       fx.strokeStyle = g;
-      fx.lineWidth = 8;
+      fx.lineWidth = TRACO;
       fx.lineCap = 'round';
       fx.lineJoin = 'round';
       [-1, 1].forEach((s) => {
         fx.beginPath();
-        fx.moveTo(f.cx + s * (f.boca + 6), f.topo);
-        fx.lineTo(f.cx + s * (f.gola + 5), f.baixo);
-        fx.lineTo(f.cx + s * (f.gola + 5), f.baixo + fH * 0.1);
+        fx.moveTo(f.cx + s * f.cima, f.topo);
+        fx.lineTo(f.cx + s * f.fundo, f.baixo);
+        fx.lineTo(f.cx + s * f.fundo, f.fim);
         fx.stroke();
       });
     }
@@ -148,16 +197,15 @@ export default function LoadFunnel() {
       const cheio = vagas.length;
       gente.forEach((b) => {
         if (b.e === 'cai') {
-          b.vy += 900 * dt;
+          b.vy += GRAVIDADE * dt;
           b.y += b.vy * dt;
           b.x += b.vx * dt;
           b.a += b.g * dt;
+          parede(b, f);
           const n = fila.length;
           if (n >= cheio) {
             if (b.y > f.topo - f.r * 1.4) {
-              b.e = 'fora';
-              b.vx = (b.x < f.cx ? -1 : 1) * (150 + Math.random() * 120);
-              b.vy = -130 - Math.random() * 90;
+              transbordar(b, f);
               perdidas = 1.6;
             }
           } else if (b.y > vagas[n][1] - f.r * 1.2) {
@@ -169,8 +217,9 @@ export default function LoadFunnel() {
           b.y += b.vy * dt;
           b.x += (f.cx - b.x) * Math.min(1, dt * 16);
           b.a += 5 * dt;
+          parede(b, f);
         } else if (b.e === 'fora') {
-          b.vy += 900 * dt;
+          b.vy += GRAVIDADE * dt;
           b.y += b.vy * dt;
           b.x += b.vx * dt;
           b.a += b.vx * dt * 0.06;
@@ -183,6 +232,7 @@ export default function LoadFunnel() {
         b.x += dx;
         b.y += (v[1] - b.y) * k;
         b.a += dx / f.r;
+        parede(b, f);
       });
       gente = gente.filter((b) => b.y < fH + f.r * 3);
       perdidas = Math.max(0, perdidas - dt);

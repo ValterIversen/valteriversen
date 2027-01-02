@@ -78,7 +78,7 @@
     "limpar": "Limpar",
     "titulo": "Uma rede neural que reconhece assinaturas",
     "texto": "Foi meu projeto de conclusão de curso. Um aplicativo Android colhe a assinatura feita com o dedo e uma rede neural em C++ responde se ela é de alguém cadastrado.",
-    "texto2": "Escrevi a rede do zero, sem biblioteca de inteligência artificial: todos os cálculos usam só o que já vem na linguagem.",
+    "texto2": "Escrevi a rede do zero, camada a camada, neurônio a neurônio, com todos os cálculos feitos à mão, do feedforward ao backpropagation.",
     "nota": "A rede compara medidas como estas, não a imagem. O que você assina aqui não é salvo nem enviado.",
     "link": "Ver o código no GitHub"
   },
